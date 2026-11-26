@@ -1,0 +1,211 @@
+[
+    {
+        "id": "0cebde7594eeecbf",
+        "type": "tab",
+        "label": "Dashboard IoT Suhu & Kontrol",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "f0a2506778523a37",
+        "type": "mqtt in",
+        "z": "0cebde7594eeecbf",
+        "name": "Sensor Suhu",
+        "topic": "iot/2410010574/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker_config",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "79b29981fe5d3bc4"
+            ]
+        ]
+    },
+    {
+        "id": "1f4493d68e450646",
+        "type": "mqtt out",
+        "z": "0cebde7594eeecbf",
+        "name": "Publish Relay",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_config",
+        "x": 420,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "d46b8583e4a26b84",
+        "type": "mqtt out",
+        "z": "0cebde7594eeecbf",
+        "name": "Publish PWM",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_config",
+        "x": 420,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "b824751d0c3e7b4e",
+        "type": "ui_switch",
+        "z": "0cebde7594eeecbf",
+        "name": "Kontrol Relay",
+        "label": "Relay (GPIO 26)",
+        "tooltip": "",
+        "group": "92886239c01a2ec3",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "iot/2410010574/aktuator/relay",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 180,
+        "y": 200,
+        "wires": [
+            [
+                "1f4493d68e450646"
+            ]
+        ]
+    },
+    {
+        "id": "6a02272121198587",
+        "type": "ui_slider",
+        "z": "0cebde7594eeecbf",
+        "name": "Slider PWM LED",
+        "label": "Kecerahan LED (PWM)",
+        "tooltip": "",
+        "group": "92886239c01a2ec3",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "iot/2410010574/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "className": "",
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "d46b8583e4a26b84"
+            ]
+        ]
+    },
+    {
+        "id": "79b29981fe5d3bc4",
+        "type": "ui_gauge",
+        "z": "0cebde7594eeecbf",
+        "name": "Gauge Suhu",
+        "group": "7373da3f622e76f3",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Monitoring Suhu",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "28",
+        "seg2": "35",
+        "diff": false,
+        "className": "",
+        "x": 430,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker_config",
+        "type": "mqtt-broker",
+        "name": "Local Mosquitto",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "node-red-backend",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "closeTopic": "",
+        "willTopic": ""
+    },
+    {
+        "id": "92886239c01a2ec3",
+        "type": "ui_group",
+        "name": "Kontrol Aktuator",
+        "tab": "1803a92109f568b8",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7373da3f622e76f3",
+        "type": "ui_group",
+        "name": "Monitoring Sensor",
+        "tab": "1803a92109f568b8",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "1803a92109f568b8",
+        "type": "ui_tab",
+        "name": "IoT Smart Control",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "69cf6f714d62496e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
